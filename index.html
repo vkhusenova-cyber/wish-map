@@ -46,6 +46,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .screen.active{display:flex;animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
+/* ---------- TOPBAR ---------- */
 .topbar{
   display:flex;align-items:center;justify-content:space-between;
   padding:14px 18px;flex-shrink:0;z-index:30;
@@ -62,17 +63,22 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 }
 .icon-btn:active{background:rgba(0,0,0,.08);transform:scale(.94)}
 
+/* ============================================================
+   ГЛАВНЫЙ ЭКРАН
+   ============================================================ */
 #home{justify-content:center;align-items:center;padding:30px 30px 80px;text-align:center}
 .home-logo{
   font-family:'Cormorant Garamond',serif;
   font-size:52px;font-weight:300;letter-spacing:.06em;
-  line-height:1.02;color:var(--black);margin-bottom:6px;
+  line-height:1.02;color:var(--black);
+  margin-bottom:6px;
 }
 .home-logo .wine{color:var(--wine);font-style:italic}
 .home-sub{
   font-family:'Marck Script',cursive;
   font-size:20px;color:var(--wine);
-  margin-bottom:34px;letter-spacing:.02em;
+  margin-bottom:34px;
+  letter-spacing:.02em;
 }
 .home-divider{
   width:60px;height:1px;background:var(--wine);
@@ -93,15 +99,18 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .year-display{
   font-family:'Cormorant Garamond',serif;
   font-size:72px;font-weight:300;min-width:160px;
-  color:var(--black);letter-spacing:.02em;position:relative;
+  color:var(--black);letter-spacing:.02em;
+  position:relative;
 }
 .year-display::after{
-  content:'';display:block;height:1px;width:70%;
+  content:'';
+  display:block;height:1px;width:70%;
   margin:4px auto 0;background:var(--wine);opacity:.4;
 }
 .year-label{
   font-family:'Marck Script',cursive;
-  font-size:15px;color:var(--gray);margin-top:-4px;
+  font-size:15px;color:var(--gray);
+  margin-top:-4px;
 }
 .home-menu{display:flex;flex-direction:column;gap:14px;width:100%;max-width:340px}
 .menu-btn{
@@ -122,15 +131,22 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   position:absolute;bottom:26px;left:0;right:0;text-align:center;
   font-family:'Cormorant Garamond',serif;
   font-size:11px;color:var(--gray);
-  letter-spacing:.35em;text-transform:uppercase;pointer-events:none;
+  letter-spacing:.35em;text-transform:uppercase;
+  pointer-events:none;
 }
-.home-foot::before{content:'✦';color:var(--wine);margin-right:6px;font-size:10px}
+.home-foot::before{
+  content:'✦';color:var(--wine);margin-right:6px;font-size:10px;
+}
 
+/* Корзина */
 .trash-btn{
-  position:absolute;bottom:58px;left:50%;transform:translateX(-50%);
+  position:absolute;
+  bottom:58px;
+  left:50%;
+  transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;gap:3px;
-  padding:8px 16px;border-radius:50px;background:transparent;
-  transition:.2s;cursor:pointer;
+  padding:8px 16px;border-radius:50px;
+  background:transparent;transition:.2s;cursor:pointer;
 }
 .trash-btn:active{background:rgba(0,0,0,.05);transform:translateX(-50%) scale(.95)}
 .trash-icon{width:26px;height:26px;color:var(--black)}
@@ -149,6 +165,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   box-shadow:0 2px 6px rgba(122,31,43,.4);
 }
 
+/* ============================================================
+   ЗАГРУЗКА КАРТЫ
+   ============================================================ */
 #upload{background:var(--milk)}
 #upload .topbar .title,#upload .icon-btn{color:var(--black)}
 #upload .icon-btn:active{background:rgba(0,0,0,.07)}
@@ -156,7 +175,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
   margin:20px;border:1.5px dashed var(--gray-light);
   border-radius:20px;padding:30px;text-align:center;
-  color:var(--gray);cursor:pointer;transition:.25s;background:var(--white);
+  color:var(--gray);cursor:pointer;transition:.25s;
+  background:var(--white);
 }
 .drop-zone:active{background:var(--milk2)}
 .drop-zone .plus{
@@ -165,13 +185,17 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 }
 .drop-zone p{
   font-family:'Cormorant Garamond',serif;
-  font-size:19px;line-height:1.5;color:var(--black);
+  font-size:19px;line-height:1.5;
+  color:var(--black);
 }
 .drop-zone small{
   display:block;margin-top:12px;color:var(--gray);font-size:11px;
   letter-spacing:.15em;text-transform:uppercase;
 }
 
+/* ============================================================
+   ЭКРАН КАРТЫ (переворот + редактор)
+   ============================================================ */
 #cardView{background:var(--milk)}
 #cardView .topbar .title,#cardView .icon-btn{color:var(--black)}
 #cardView .icon-btn:active{background:rgba(0,0,0,.07)}
@@ -192,7 +216,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   backface-visibility:hidden;-webkit-backface-visibility:hidden;
   border-radius:16px;overflow:hidden;
   display:flex;align-items:center;justify-content:center;
-  background:var(--milk2);border:1px solid var(--gray-light);
+  background:var(--milk2);
+  border:1px solid var(--gray-light);
 }
 .flip-face img{width:100%;height:100%;object-fit:contain;background:var(--milk)}
 
@@ -206,7 +231,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 }
 .flip-back h3{
   font-family:'Marck Script',cursive;
-  font-size:22px;color:var(--wine);margin-bottom:4px;flex-shrink:0;
+  font-size:22px;color:var(--wine);margin-bottom:4px;
+  flex-shrink:0;
 }
 .flip-back .wish-label{
   font-family:'Cormorant Garamond',serif;
@@ -216,50 +242,73 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 }
 
 .wish-editor{
-  width:100%;flex:1;display:flex;flex-direction:column;min-height:0;
+  width:100%;flex:1;
+  display:flex;flex-direction:column;min-height:0;
 }
 .wish-content{
-  width:100%;flex:1;min-height:60px;
+  width:100%;flex:1;
+  min-height:60px;
   border:none;background:transparent;
   font-size:22px;color:var(--black);
-  outline:none;text-align:center;line-height:1.45;
+  outline:none;
+  text-align:center;line-height:1.45;
   padding:8px 6px;
   font-family:'Cormorant Garamond',serif;
-  overflow-y:auto;white-space:pre-wrap;word-break:break-word;
+  overflow-y:auto;
+  white-space:pre-wrap;
+  word-break:break-word;
   user-select:text;-webkit-user-select:text;
 }
 .wish-content:empty:before{
   content:attr(data-placeholder);
-  color:var(--gray-light);font-style:italic;pointer-events:none;
+  color:var(--gray-light);
+  font-style:italic;
+  pointer-events:none;
 }
 
 .tap-hint{
-  text-align:center;font-family:'Cormorant Garamond',serif;
-  font-size:10px;color:var(--gray);
-  letter-spacing:.2em;text-transform:uppercase;
-  padding:4px 0 0;flex-shrink:0;
+  text-align:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:10px;
+  color:var(--gray);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  padding:4px 0 0;
+  flex-shrink:0;
 }
 
 .text-toolbar{
-  display:flex;align-items:center;gap:6px;
-  padding:8px 4px;border-top:1px solid var(--gray-light);
-  margin-top:6px;flex-shrink:0;
-  overflow-x:auto;overflow-y:hidden;
-  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 4px;
+  border-top:1px solid var(--gray-light);
+  margin-top:6px;
+  flex-shrink:0;
+  overflow-x:auto;
+  overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
 }
 .text-toolbar::-webkit-scrollbar{display:none}
 
 .font-group{
   display:flex;gap:4px;flex-shrink:0;
-  padding-right:6px;border-right:1px solid var(--gray-light);
+  padding-right:6px;
+  border-right:1px solid var(--gray-light);
 }
 .tool-chip{
   padding:7px 10px;border-radius:50px;
-  background:var(--white);border:1.5px solid var(--gray-light);
-  font-size:12px;color:var(--black);transition:.2s;
-  font-family:'Cormorant Garamond',serif;font-weight:500;
-  min-height:34px;display:inline-flex;align-items:center;justify-content:center;
-  white-space:nowrap;flex-shrink:0;
+  background:var(--white);
+  border:1.5px solid var(--gray-light);
+  font-size:12px;color:var(--black);
+  transition:.2s;
+  font-family:'Cormorant Garamond',serif;
+  font-weight:500;
+  min-height:34px;
+  display:inline-flex;align-items:center;justify-content:center;
+  white-space:nowrap;
+  flex-shrink:0;
 }
 .tool-chip:active{transform:scale(.94)}
 .tool-chip.active{
@@ -270,38 +319,61 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .tool-chip.font-caveat{font-family:'Caveat',cursive;font-size:14px}
 
 .bold-chip{
-  font-weight:700;font-family:'Cormorant Garamond',serif;
-  font-size:14px;padding:7px 12px;flex-shrink:0;
+  font-weight:700;
+  font-family:'Cormorant Garamond',serif;
+  font-size:14px;
+  padding:7px 12px;
+  flex-shrink:0;
 }
 
 .color-group{
   display:flex;gap:5px;flex-shrink:0;
-  padding-left:6px;border-left:1px solid var(--gray-light);
+  padding-left:6px;
+  border-left:1px solid var(--gray-light);
 }
 .color-chip{
   width:32px;height:32px;border-radius:50%;
-  border:2px solid var(--white);transition:.2s;flex-shrink:0;
-  cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.15);position:relative;
+  border:2px solid var(--white);
+  transition:.2s;flex-shrink:0;
+  cursor:pointer;
+  box-shadow:0 2px 6px rgba(0,0,0,.15);
+  position:relative;
 }
 .color-chip:active{transform:scale(.92)}
 .color-chip.active{
-  border-color:var(--black);transform:scale(1.12);
+  border-color:var(--black);
+  transform:scale(1.12);
   box-shadow:0 0 0 2px var(--white) inset, 0 3px 8px rgba(0,0,0,.25);
 }
 .color-chip.active::after{
-  content:'';position:absolute;inset:-4px;
-  border-radius:50%;border:1.5px solid var(--wine);
+  content:'';
+  position:absolute;inset:-4px;
+  border-radius:50%;
+  border:1.5px solid var(--wine);
 }
 
-.save-btn-row{display:flex;gap:10px;padding:8px 0 0;flex-shrink:0}
+.save-btn-row{
+  display:flex;gap:10px;
+  padding:8px 0 0;
+  flex-shrink:0;
+}
 .save-btn-row button{
-  flex:1;padding:13px;border-radius:50px;
+  flex:1;
+  padding:13px;
+  border-radius:50px;
   font-family:'Cormorant Garamond',serif;
-  font-size:15px;font-weight:500;letter-spacing:.04em;transition:.2s;
+  font-size:15px;font-weight:500;
+  letter-spacing:.04em;
+  transition:.2s;
 }
 .save-btn-row button:active{transform:scale(.96)}
-.btn-save{background:var(--wine);color:#fff;box-shadow:0 4px 14px rgba(122,31,43,.3)}
-.btn-save.saved{background:var(--gray);color:#fff}
+.btn-save{
+  background:var(--wine);color:#fff;
+  box-shadow:0 4px 14px rgba(122,31,43,.3);
+}
+.btn-save.saved{
+  background:var(--gray);color:#fff;
+}
 
 .flip-hint{
   position:absolute;bottom:10px;left:0;right:0;
@@ -311,8 +383,14 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   pointer-events:none;z-index:5;
 }
 
+/* ============================================================
+   МОИ КАРТЫ
+   ============================================================ */
 #myCards{background:var(--milk)}
-.my-cards-body{flex:1;overflow-y:auto;padding:8px 18px 40px;-webkit-overflow-scrolling:touch}
+.my-cards-body{
+  flex:1;overflow-y:auto;padding:8px 18px 40px;
+  -webkit-overflow-scrolling:touch;
+}
 .empty-state{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   height:100%;text-align:center;padding:40px 20px;
@@ -320,14 +398,17 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .empty-state .em{font-size:60px;margin-bottom:20px;filter:saturate(.85)}
 .empty-state h3{
   font-family:'Cormorant Garamond',serif;
-  font-size:26px;font-weight:400;color:var(--black);margin-bottom:10px;
+  font-size:26px;font-weight:400;
+  color:var(--black);margin-bottom:10px;
 }
 .empty-state p{
   font-family:'Marck Script',cursive;
-  font-size:18px;color:var(--wine);line-height:1.5;max-width:280px;
+  font-size:18px;color:var(--wine);
+  line-height:1.5;max-width:280px;
 }
 .empty-state .btn-add-later{
-  margin-top:30px;background:var(--black);color:#fff;
+  margin-top:30px;
+  background:var(--black);color:#fff;
   border-radius:50px;padding:15px 34px;
   font-family:'Cormorant Garamond',serif;
   font-size:16px;font-weight:500;letter-spacing:.05em;
@@ -337,61 +418,94 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 
 .cards-list{display:flex;flex-direction:column;gap:14px}
 .card-item{
-  display:flex;gap:14px;align-items:center;
-  background:var(--white);border-radius:18px;padding:12px;
-  box-shadow:var(--shadow-sm);border:1px solid var(--gray-light);
-  cursor:pointer;transition:.25s;position:relative;
+  display:flex;gap:12px;align-items:center;
+  background:var(--white);
+  border-radius:18px;padding:12px;
+  box-shadow:var(--shadow-sm);
+  border:1px solid var(--gray-light);
+  cursor:pointer;transition:.25s;
+  position:relative;
 }
 .card-item:active{transform:scale(.98);background:var(--milk2)}
 .card-thumb{
-  width:74px;height:74px;border-radius:12px;overflow:hidden;
-  flex-shrink:0;background:var(--milk2);border:1px solid var(--gray-light);
+  width:70px;height:70px;border-radius:12px;overflow:hidden;
+  flex-shrink:0;background:var(--milk2);
+  border:1px solid var(--gray-light);
 }
 .card-thumb img{width:100%;height:100%;object-fit:cover}
 .card-info{flex:1;min-width:0}
 .card-info h4{
   font-family:'Cormorant Garamond',serif;
-  font-size:22px;font-weight:500;color:var(--black);
-  line-height:1.1;margin-bottom:4px;
+  font-size:21px;font-weight:500;
+  color:var(--black);line-height:1.1;
+  margin-bottom:4px;
 }
 .card-info .card-wish{
   font-family:'Marck Script',cursive;
-  font-size:15px;color:var(--wine);line-height:1.2;
+  font-size:14px;color:var(--wine);
+  line-height:1.2;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .card-info .card-empty{
   font-family:'Cormorant Garamond',serif;
-  font-size:12px;color:var(--gray);font-style:italic;
+  font-size:12px;color:var(--gray);
+  font-style:italic;
 }
-.card-arrow{font-size:22px;color:var(--gray);flex-shrink:0;padding-right:6px}
-.card-delete{
-  width:40px;height:40px;border-radius:50%;
+.card-actions{
+  display:flex;flex-direction:column;gap:6px;flex-shrink:0;
+}
+.card-edit, .card-delete{
+  width:38px;height:38px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;
-  color:var(--wine);font-size:18px;flex-shrink:0;
-  transition:.2s;background:rgba(122,31,43,.08);
+  font-size:17px;flex-shrink:0;
+  transition:.2s;
+  background:rgba(122,31,43,.08);
+  color:var(--wine);
 }
+.card-edit{background:rgba(26,26,26,.06);color:var(--black);font-size:16px}
+.card-edit:active{background:rgba(26,26,26,.16);transform:scale(.9)}
 .card-delete:active{background:rgba(122,31,43,.22);transform:scale(.9)}
+.card-arrow{
+  font-size:22px;color:var(--gray);flex-shrink:0;
+  padding-right:2px;
+}
 
+/* ============================================================
+   КОРЗИНА
+   ============================================================ */
 #trash{background:var(--milk)}
-.trash-body{flex:1;overflow-y:auto;padding:8px 18px 40px;-webkit-overflow-scrolling:touch}
-.trash-top-bar{display:flex;gap:10px;padding:0 18px 14px;flex-shrink:0}
+.trash-body{
+  flex:1;overflow-y:auto;padding:8px 18px 40px;
+  -webkit-overflow-scrolling:touch;
+}
+.trash-top-bar{
+  display:flex;gap:10px;
+  padding:0 18px 14px;flex-shrink:0;
+}
 .trash-top-btn{
   flex:1;padding:11px 14px;border-radius:50px;
   font-family:'Cormorant Garamond',serif;
-  font-size:14px;font-weight:500;letter-spacing:.03em;transition:.2s;
+  font-size:14px;font-weight:500;
+  letter-spacing:.03em;transition:.2s;
 }
 .trash-top-btn:active{transform:scale(.96)}
 .trash-top-btn.clear-all{
-  background:var(--white);color:var(--wine);border:1.5px solid var(--wine);
+  background:var(--white);color:var(--wine);
+  border:1.5px solid var(--wine);
 }
-.trash-top-btn.clear-selected{background:var(--wine);color:#fff}
+.trash-top-btn.clear-selected{
+  background:var(--wine);color:#fff;
+}
 .trash-top-btn:disabled{opacity:.4;pointer-events:none}
 
 .trash-item{
   display:flex;gap:12px;align-items:center;
-  background:var(--white);border-radius:18px;padding:10px;
-  box-shadow:var(--shadow-sm);border:1px solid var(--gray-light);
-  transition:.25s;margin-bottom:12px;
+  background:var(--white);
+  border-radius:18px;padding:10px;
+  box-shadow:var(--shadow-sm);
+  border:1px solid var(--gray-light);
+  transition:.25s;
+  margin-bottom:12px;
 }
 .trash-checkbox{
   width:26px;height:26px;border-radius:50%;
@@ -400,7 +514,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   flex-shrink:0;cursor:pointer;transition:.2s;
   color:transparent;font-size:14px;
 }
-.trash-checkbox.checked{background:var(--wine);border-color:var(--wine);color:#fff}
+.trash-checkbox.checked{
+  background:var(--wine);border-color:var(--wine);color:#fff;
+}
 .trash-thumb{
   width:60px;height:60px;border-radius:10px;overflow:hidden;
   flex-shrink:0;background:var(--milk2);
@@ -410,8 +526,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .trash-info{flex:1;min-width:0}
 .trash-info h4{
   font-family:'Cormorant Garamond',serif;
-  font-size:19px;font-weight:500;color:var(--black);
-  line-height:1.1;margin-bottom:3px;
+  font-size:19px;font-weight:500;
+  color:var(--black);line-height:1.1;
+  margin-bottom:3px;
 }
 .trash-info .trash-wish{
   font-family:'Marck Script',cursive;
@@ -422,21 +539,29 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   width:38px;height:38px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;
   color:var(--wine);font-size:17px;
-  background:rgba(122,31,43,.08);transition:.2s;flex-shrink:0;
+  background:rgba(122,31,43,.08);
+  transition:.2s;flex-shrink:0;
 }
 .trash-restore:active{background:rgba(122,31,43,.22);transform:scale(.9)}
 
+/* ============================================================
+   ПРОСМОТР КАРТЫ
+   ============================================================ */
 #viewCard{background:var(--milk)}
 #viewCard .topbar .title,#viewCard .icon-btn{color:var(--black)}
 #viewCard .icon-btn:active{background:rgba(0,0,0,.07)}
+
 .view-stage{
   flex:1;position:relative;overflow:hidden;
   display:flex;align-items:center;justify-content:center;
-  touch-action:none;padding:14px;background:var(--milk);
+  touch-action:none;padding:14px;
+  background:var(--milk);
 }
 .view-inner{
   position:relative;width:100%;height:100%;
-  transform-origin:0 0;perspective:1800px;will-change:transform;
+  transform-origin:0 0;
+  perspective:1800px;
+  will-change:transform;
 }
 .view-card{
   width:100%;height:100%;position:relative;
@@ -449,7 +574,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   backface-visibility:hidden;-webkit-backface-visibility:hidden;
   border-radius:16px;overflow:hidden;
   display:flex;align-items:center;justify-content:center;
-  background:var(--milk2);border:1px solid var(--gray-light);
+  background:var(--milk2);
+  border:1px solid var(--gray-light);
 }
 .view-face img{width:100%;height:100%;object-fit:contain;background:var(--milk)}
 .view-back{
@@ -460,17 +586,21 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   background-image:radial-gradient(circle at 50% 0%, rgba(122,31,43,.06), transparent 60%);
 }
 .view-back .wish-display{
-  font-size:26px;color:var(--black);line-height:1.45;
+  font-size:26px;color:var(--black);
+  line-height:1.45;
   word-break:break-word;
-  font-family:'Cormorant Garamond',serif;white-space:pre-wrap;
+  font-family:'Cormorant Garamond',serif;
+  white-space:pre-wrap;
 }
 .view-back .wish-title{
   font-family:'Marck Script',cursive;
-  font-size:22px;color:var(--wine);margin-bottom:16px;
+  font-size:22px;color:var(--wine);
+  margin-bottom:16px;
 }
 .view-back .wish-empty{
   font-family:'Cormorant Garamond',serif;
-  font-style:italic;color:var(--gray);font-size:18px;
+  font-style:italic;color:var(--gray);
+  font-size:18px;
 }
 .view-hint{
   position:absolute;bottom:12px;left:0;right:0;
@@ -480,6 +610,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   pointer-events:none;z-index:5;
 }
 
+/* ============================================================
+   TOAST
+   ============================================================ */
 .toast{
   position:fixed;bottom:34px;left:50%;
   transform:translateX(-50%) translateY(120px);
@@ -489,13 +622,15 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   transition:.35s cubic-bezier(.2,.9,.3,1);
   box-shadow:var(--shadow);max-width:82%;text-align:center;
   pointer-events:none;
-  font-family:'Cormorant Garamond',serif;letter-spacing:.03em;
+  font-family:'Cormorant Garamond',serif;
+  letter-spacing:.03em;
 }
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 </style>
 </head>
 <body>
 
+<!-- ================= ГЛАВНЫЙ ЭКРАН ================= -->
 <div id="home" class="screen active">
   <div class="home-logo">Карта<br><span class="wine">Желаний</span></div>
   <div class="home-sub">мечтай · записывай · воплощай</div>
@@ -532,6 +667,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   <div class="home-foot">Прояви · Запиши · Воплоти</div>
 </div>
 
+<!-- ================= ЗАГРУЗКА КАРТЫ ================= -->
 <div id="upload" class="screen">
   <div class="topbar">
     <button class="icon-btn" id="uploadBack">←</button>
@@ -546,6 +682,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   <input type="file" id="fileInput" accept="image/*" style="display:none">
 </div>
 
+<!-- ================= ЭКРАН КАРТЫ ================= -->
 <div id="cardView" class="screen">
   <div class="topbar">
     <button class="icon-btn" id="cardBack">←</button>
@@ -588,6 +725,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   <div class="flip-hint">Коснитесь, чтобы перевернуть</div>
 </div>
 
+<!-- ================= МОИ КАРТЫ ================= -->
 <div id="myCards" class="screen">
   <div class="topbar">
     <button class="icon-btn" id="myCardsBack">←</button>
@@ -597,6 +735,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   <div class="my-cards-body" id="myCardsBody"></div>
 </div>
 
+<!-- ================= КОРЗИНА ================= -->
 <div id="trash" class="screen">
   <div class="topbar">
     <button class="icon-btn" id="trashBack">←</button>
@@ -610,6 +749,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   <div class="trash-body" id="trashBody"></div>
 </div>
 
+<!-- ================= ПРОСМОТР КАРТЫ ================= -->
 <div id="viewCard" class="screen">
   <div class="topbar">
     <button class="icon-btn" id="viewBack">←</button>
@@ -633,6 +773,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 <div class="toast" id="toast"></div>
 
 <script>
+/* ============================================================
+   ДАННЫЕ
+   ============================================================ */
 let state = {
   currentYear: 2027,
   cards: [],
@@ -644,6 +787,9 @@ let currentCardId = null;
 let viewingCardId = null;
 let selectedTrashIds = new Set();
 
+/* ============================================================
+   УТИЛИТЫ
+   ============================================================ */
 function $(id){ return document.getElementById(id); }
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
@@ -694,6 +840,9 @@ function getYearLabel(year){
   return 'годов';
 }
 
+/* ============================================================
+   ГОД
+   ============================================================ */
 function changeYear(d){
   state.currentYear = Math.max(2025, Math.min(2100, state.currentYear + d));
   $('yearDisplay').textContent = state.currentYear;
@@ -712,6 +861,9 @@ function updateTrashCount(){
   }
 }
 
+/* ============================================================
+   ДОБАВЛЕНИЕ КАРТЫ
+   ============================================================ */
 function triggerUpload(){ $('fileInput').click(); }
 
 function handleUpload(e){
@@ -733,10 +885,14 @@ function handleUpload(e){
   reader.readAsDataURL(file);
 }
 
+/* ============================================================
+   РЕДАКТОР КАРТЫ (новая и редактирование существующей)
+   ============================================================ */
 function openCardEditor(card, isDraft){
   currentCardId = card.id;
+  draftCard = {...card};
   $('cardImg').src = card.img || '';
-  $('cardTitle').textContent = (isDraft ? 'Новая карта · ' : 'Карта · ') + card.year;
+  $('cardTitle').textContent = (isDraft ? 'Новая карта · ' : 'Редактирование · ') + card.year;
   $('flipCard').classList.remove('flipped');
 
   const wc = $('wishContent');
@@ -754,15 +910,14 @@ function openCardEditor(card, isDraft){
   show('cardView');
 
   if(!isDraft){
-    btn.textContent = '✓ Сохранено · нажмите чтобы обновить';
-    btn.classList.add('saved');
+    btn.textContent = '✓ Сохранить изменения';
+    btn.classList.remove('saved');
   }
 }
 
 function flipCard(){
   const wasFlipped = $('flipCard').classList.contains('flipped');
   $('flipCard').classList.toggle('flipped');
-  // Клавиатура НЕ открывается автоматически
   if(!wasFlipped){
     setTimeout(()=>{
       const wc = $('wishContent');
@@ -860,9 +1015,12 @@ function saveCardToList(){
   btn.textContent = '✓ Сохранено · нажмите чтобы обновить';
   btn.classList.add('saved');
 
-  toast('Карта сохранена в «Мои карты» ✦');
+  toast(existingIdx >= 0 ? 'Изменения сохранены ✦' : 'Карта сохранена в «Мои карты» ✦');
 }
 
+/* ============================================================
+   МОИ КАРТЫ
+   ============================================================ */
 function openMyCards(){
   renderMyCards();
   show('myCards');
@@ -914,7 +1072,10 @@ function renderMyCards(){
         <h4>${card.year} · ${getYearLabel(card.year)}</h4>
         ${wishPreview}
       </div>
-      <button class="card-delete" title="Удалить">🗑</button>
+      <div class="card-actions">
+        <button class="card-edit" title="Редактировать">✏️</button>
+        <button class="card-delete" title="Удалить">🗑</button>
+      </div>
       <div class="card-arrow">›</div>
     `;
 
@@ -924,6 +1085,11 @@ function renderMyCards(){
         moveToTrash(card.id);
         return;
       }
+      if(e.target.closest('.card-edit')){
+        e.stopPropagation();
+        editExistingCard(card.id);
+        return;
+      }
       openViewCard(card.id);
     });
 
@@ -931,6 +1097,12 @@ function renderMyCards(){
   });
 
   body.appendChild(list);
+}
+
+function editExistingCard(cardId){
+  const card = state.cards.find(c=>c.id === cardId);
+  if(!card){ toast('Карта не найдена'); return; }
+  openCardEditor(card, false);
 }
 
 function moveToTrash(cardId){
@@ -945,6 +1117,9 @@ function moveToTrash(cardId){
   toast('Карта перемещена в корзину 🗑');
 }
 
+/* ============================================================
+   КОРЗИНА
+   ============================================================ */
 function openTrash(){
   selectedTrashIds.clear();
   renderTrash();
@@ -1060,6 +1235,9 @@ function clearSelectedTrash(){
   toast('Выбранные карты удалены');
 }
 
+/* ============================================================
+   ПРОСМОТР КАРТЫ — ЗУМ ПО ВСЕЙ ПЛОЩАДИ + ПЕРЕВОРОТ
+   ============================================================ */
 function openViewCard(cardId){
   const card = state.cards.find(c=>c.id === cardId);
   if(!card) return;
@@ -1082,7 +1260,6 @@ function openViewCard(cardId){
   show('viewCard');
 }
 
-/* Зум по любой точке + панорамирование */
 let vScale = 1, vTx = 0, vTy = 0;
 const vMinScale = 1, vMaxScale = 5;
 
@@ -1096,6 +1273,7 @@ function resetViewTransform(){
 
 (function initViewGestures(){
   const stage = $('viewStage');
+  const inner = $('viewInner');
   const cardEl = $('viewCardEl');
   let startDist = 0, startScale = 1;
   let startMidX = 0, startMidY = 0;
@@ -1113,6 +1291,7 @@ function resetViewTransform(){
   }
   function stageRect(){ return stage.getBoundingClientRect(); }
 
+  /* ВАЖНО: касания на всём stage (вся площадь просмотра) */
   stage.addEventListener('touchstart', e=>{
     if(e.touches.length === 2){
       startDist = dist(e.touches);
@@ -1144,10 +1323,13 @@ function resetViewTransform(){
       const rect = stageRect();
       const curMidX = mid.x - rect.left;
       const curMidY = mid.y - rect.top;
+
+      /* Масштабируем относительно точки между пальцами (в любой точке экрана) */
       const scaleFactor = newScale / startScale;
       vTx = curMidX - (startMidX - startTx) * scaleFactor;
       vTy = curMidY - (startMidY - startTy) * scaleFactor;
       vScale = newScale;
+
       clampPan();
       applyViewTransform();
     } else if(e.touches.length === 1 && panning && vScale > 1.01){
@@ -1196,12 +1378,18 @@ function resetViewTransform(){
   }
 })();
 
+/* ============================================================
+   ЭСКЕЙП HTML
+   ============================================================ */
 function escapeHtml(s){
   return String(s).replace(/[&<>"']/g, c=>({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   })[c]);
 }
 
+/* ============================================================
+   ПРИВЯЗКА СОБЫТИЙ
+   ============================================================ */
 function bindEvents(){
   $('btnYearPrev').addEventListener('click', ()=>changeYear(-1));
   $('btnYearNext').addEventListener('click', ()=>changeYear(1));
@@ -1266,6 +1454,9 @@ function updateChipStatesFromSelection(){
   }catch(e){}
 }
 
+/* ============================================================
+   СТАРТ
+   ============================================================ */
 document.addEventListener('DOMContentLoaded', ()=>{
   loadState();
   $('yearDisplay').textContent = state.currentYear;
