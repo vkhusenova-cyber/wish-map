@@ -1,20 +1,18 @@
+// Отключаем старый кэш и всегда берём свежую версию с сервера
 self.addEventListener('install', event => {
   self.skipWaiting();
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.map(k => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener('fetch', event => {
   event.respondWith(
-    caches.open('wish-map-v1').then(cache => {
-      return cache.match(event.request).then(response => {
-        return response || fetch(event.request).then(res => {
-          cache.put(event.request, res.clone());
-          return res;
-        });
-      });
-    })
+    fetch(event.request).catch(() => caches.match(event.request))
   );
 });
