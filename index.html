@@ -1394,5 +1394,10 @@ document.addEventListener('DOMContentLoaded', ()=>{
 window.addEventListener('beforeunload', saveState);
 document.addEventListener('gesturestart', e=>e.preventDefault());
 </script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
 </body>
 </html>
